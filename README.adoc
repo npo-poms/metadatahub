@@ -52,9 +52,9 @@ MediaAvailabilityInfo info = MediaAvailabilityModule.createObjectMapper()
 | 2.x (`com.fasterxml.jackson`)
 | Jackson 2 bindings. `MediaAvailabilityModule` is registered via `META-INF/services/com.fasterxml.jackson.databind.Module`.
 
-| 0.4 (next)
+| 0.5 (next)
 | 3.x (`tools.jackson`)
-| Migrated to Jackson 3. The generated classes use Jackson 3 too (`useJackson3`). Annotations stay in `com.fasterxml.jackson.annotation`. `MediaAvailabilityModule` is registered via `META-INF/services/tools.jackson.databind.JacksonModule`, so `MapperBuilder#findAndAddModules()` picks it up. Stay on 0.3 if you need Jackson 2.
+| Migrated to Jackson 3. The generated classes use Jackson 3 too (`useJackson3`). Annotations stay in `com.fasterxml.jackson.annotation`. `MediaAvailabilityModule` is registered via `META-INF/services/tools.jackson.databind.JacksonModule`, so `MapperBuilder#findAndAddModules()` picks it up. Stay on 0.4 if you need Jackson 2.
 |===
 
 == Building
