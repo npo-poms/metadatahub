@@ -2,7 +2,8 @@ package nl.vpro.npo.metadatahub.mediaavailability;
 
 import org.junit.jupiter.api.Test;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 import nl.vpro.npo.metadatahub.mediaavailability.domain.MediaAvailabilityInfo;
 import nl.vpro.npo.metadatahub.mediaavailability.domain.MediaAvailabilityPeriod;
@@ -66,7 +67,7 @@ class MediaAvailabilityModuleTest {
 
     @Test
     void serviceLoader() throws Exception {
-        ObjectMapper m = ApiClient.createDefaultObjectMapper().findAndRegisterModules();
+        ObjectMapper m = ((JsonMapper) ApiClient.createDefaultObjectMapper()).rebuild().findAndAddModules().build();
         assertEquals(WR, m.readValue("{\"geoIpRestriction\": \"WERELD\"}", MediaAvailabilityPeriod.class).getGeoIpRestriction());
         assertNull(m.readValue("{\"prid\": \"POW_1\", \"platform\": \"hergebruik\"}", MediaAvailabilityInfo.class).getPlatform());
     }

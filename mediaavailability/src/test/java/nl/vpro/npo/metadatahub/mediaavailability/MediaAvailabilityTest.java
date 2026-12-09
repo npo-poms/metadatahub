@@ -4,9 +4,7 @@ import lombok.extern.log4j.Log4j2;
 
 import org.junit.jupiter.api.Test;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-
-import nl.vpro.jackson2.Jackson2Mapper;
+import nl.vpro.jackson3.Jackson3Mapper;
 import nl.vpro.npo.metadatahub.mediaavailability.domain.MediaAvailabilityInfo;
 
 @Log4j2
@@ -14,7 +12,7 @@ class MediaAvailabilityTest {
 
 
     @Test
-    void mediaAvailability() throws JsonProcessingException {
+    void mediaAvailability() {
         String example = """
             {
             "prid": "NPO_1",
@@ -33,7 +31,7 @@ class MediaAvailabilityTest {
             "source": "test"
            }""";
 
-        Jackson2Mapper wrapper = Jackson2Mapper.getStrictInstance();
+        Jackson3Mapper wrapper = Jackson3Mapper.getStrictInstance();
 
         MediaAvailabilityInfo av = wrapper.readerFor(MediaAvailabilityInfo.class).readValue(example);
 

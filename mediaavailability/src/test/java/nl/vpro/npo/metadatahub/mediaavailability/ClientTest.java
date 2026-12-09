@@ -41,7 +41,7 @@ public class ClientTest {
         ApiClient client = new ApiClient();
         // only scheme and host; the generated api adds the /v1/... paths itself
         client.updateBaseUri(URI.create(property("availability_endpoint_baseUrl")).resolve("/").toString().replaceAll("/$", ""));
-        //client.setObjectMapper(MediaAvailabilityModule.createObjectMapper());
+        client.setObjectMapper(MediaAvailabilityModule.createObjectMapper());
 
         client.setRequestInterceptor(new HttpCredentials(
             URI.create(property("availability_sso").replaceAll("/$", "") + "/oauth2/token"),
@@ -65,7 +65,7 @@ public class ClientTest {
     @Test
     void listMediaAvailabilityProductRestrictions() throws ApiException {
 
-        log.info(api.listMediaAvailabilityProductRestrictions("KN_1692982"));
+        log.info(api.listMediaAvailabilityProductRestrictions("VPWON_1340506"));
 
         //log.info(api.listMediaAvailabilityProductRestrictions("""POW_05986176"));
 

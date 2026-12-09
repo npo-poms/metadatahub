@@ -10,8 +10,9 @@ import java.time.Instant;
 import java.util.Base64;
 import java.util.function.Consumer;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 
@@ -28,7 +29,7 @@ public class HttpCredentials implements Consumer<HttpRequest.Builder> {
     private final URI ssoEndpoint;
     private final String basicAuth;
     private final HttpClient http;
-    private final ObjectMapper mapper = new ObjectMapper();
+    private final ObjectMapper mapper = JsonMapper.shared();
 
     private String accessToken;
     private Instant expires = Instant.EPOCH;
@@ -67,7 +68,7 @@ public class HttpCredentials implements Consumer<HttpRequest.Builder> {
                 throw new IllegalStateException("Could not obtain access token from " + ssoEndpoint + ": " + response.statusCode() + " " + response.body());
             }
             JsonNode json = mapper.readTree(response.body());
-            accessToken = json.get("access_token").asText();
+            accessToken = json.get("access_token").asString();
             expires = Instant.now().plusSeconds(json.path("expires_in").asLong(60));
         } catch (IOException e) {
             throw new IllegalStateException(e);

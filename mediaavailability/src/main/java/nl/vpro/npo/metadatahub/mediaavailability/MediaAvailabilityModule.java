@@ -2,16 +2,16 @@ package nl.vpro.npo.metadatahub.mediaavailability;
 
 import lombok.extern.slf4j.Slf4j;
 
-import java.io.IOException;
 import java.io.Serial;
 import java.util.Map;
 
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.deser.DeserializationProblemHandler;
-import com.fasterxml.jackson.databind.deser.std.StdScalarDeserializer;
-import com.fasterxml.jackson.databind.module.SimpleModule;
+import tools.jackson.core.JsonParser;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.deser.DeserializationProblemHandler;
+import tools.jackson.databind.deser.std.StdScalarDeserializer;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.module.SimpleModule;
 
 import nl.vpro.npo.metadatahub.mediaavailability.domain.MediaAvailabilityPeriod.GeoIpRestrictionEnum;
 
@@ -23,7 +23,7 @@ import nl.vpro.npo.metadatahub.mediaavailability.domain.MediaAvailabilityPeriod.
  * Enum values which are not in the spec at all (e.g. platform {@code hergebruik}) are logged as a warning, and mapped to {@code null},
  * so they don't make the complete message fail.
  * <p>
- * Registered via {@code META-INF/services}, so {@link ObjectMapper#findAndRegisterModules()} picks it up too.
+ * Registered via {@code META-INF/services}, so {@link tools.jackson.databind.cfg.MapperBuilder#findAndAddModules()} picks it up too.
  */
 @Slf4j
 public class MediaAvailabilityModule extends SimpleModule {
@@ -44,14 +44,16 @@ public class MediaAvailabilityModule extends SimpleModule {
     @Override
     public void setupModule(SetupContext context) {
         super.setupModule(context);
-        context.addDeserializationProblemHandler(new UnknownEnumValuesAsNull());
+        context.addHandler(new UnknownEnumValuesAsNull());
     }
 
     /**
      * The default object mapper of the generated {@link ApiClient}, with this module registered.
      */
     public static ObjectMapper createObjectMapper() {
-        return ApiClient.createDefaultObjectMapper().registerModule(new MediaAvailabilityModule());
+        return ((JsonMapper) ApiClient.createDefaultObjectMapper()).rebuild()
+            .addModule(new MediaAvailabilityModule())
+            .build();
     }
 
     /**
@@ -82,22 +84,19 @@ public class MediaAvailabilityModule extends SimpleModule {
         private static Object unknown(DeserializationContext ctxt, Class<?> enumClass, Object value) {
             final JsonParser parser = ctxt.getParser();
             log.warn("Unknown value '{}' for {} at {}. Mapped to null",
-                value, enumClass.getSimpleName(), parser == null ? null : parser.getParsingContext().pathAsPointer());
+                value, enumClass.getSimpleName(), parser == null ? null : parser.streamReadContext().pathAsPointer());
             return null;
         }
     }
 
     static class GeoIpRestrictionDeserializer extends StdScalarDeserializer<GeoIpRestrictionEnum> {
 
-        @Serial
-        private static final long serialVersionUID = 2887263710160458438L;
-
         GeoIpRestrictionDeserializer() {
             super(GeoIpRestrictionEnum.class);
         }
 
         @Override
-        public GeoIpRestrictionEnum deserialize(JsonParser p, DeserializationContext ctxt) throws IOException {
+        public GeoIpRestrictionEnum deserialize(JsonParser p, DeserializationContext ctxt) {
             String value = p.getValueAsString();
             if (value == null || value.isBlank()) {
                 return null;
