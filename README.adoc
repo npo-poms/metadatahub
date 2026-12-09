@@ -1,5 +1,6 @@
 = metadatahub
 :toc:
+:version:0.4
 
 image:https://github.com/npo-poms/metadatahub/actions/workflows/maven.yml/badge.svg?[Build Status,link=https://github.com/npo-poms/metadatahub/actions/workflows/maven.yml]
 
@@ -33,12 +34,12 @@ MediaAvailabilityInfo info = MediaAvailabilityModule.createObjectMapper()
 
 == Usage
 
-[source,xml]
+[source,xml,subs="attributes"]
 ----
 <dependency>
   <groupId>nl.vpro.npo.metadatahub</groupId>
   <artifactId>mediaavailability</artifactId>
-  <version>0.4-SNAPSHOT</version>
+  <version>{version}</version>
 </dependency>
 ----
 
