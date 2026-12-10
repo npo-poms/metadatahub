@@ -17,7 +17,7 @@ Java bindings (Jackson) for the _Media Availability Service_.
 The code is generated with the https://openapi-generator.tech/[openapi-generator-maven-plugin] (library `native`, i.e. `java.net.http.HttpClient`) from the OpenAPI spec in link:mediaavailability/src/main/resources/mediaavailability.yaml[`mediaavailability.yaml`]:
 
 * the domain classes, in the package `nl.vpro.npo.metadatahub.mediaavailability.domain`, e.g. `MediaAvailabilityInfo`, `MediaAvailabilityPeriod` and `MediaAvailabilityListResponse`
-* an API client: `ApiClient` (in `nl.vpro.npo.metadatahub.mediaavailability`) and `MediaAvailabilityApi` (in `org.openapitools.client.api`)
+* an API client: `ApiClient` (in `nl.vpro.npo.metadatahub.mediaavailability`) and `MediaAvailabilityApi` (in `nl.vpro.npo.metadatahub.mediaavailability.api`)
 
 `HttpCredentials` can be set as request interceptor on the `ApiClient`, to authenticate with OAuth2 client credentials. `MediaAvailabilityModule` makes the Jackson mapping more lenient where the actual messages deviate from the spec.
 

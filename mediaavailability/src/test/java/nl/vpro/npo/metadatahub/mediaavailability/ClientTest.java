@@ -12,7 +12,7 @@ import java.util.Properties;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openapitools.client.api.MediaAvailabilityApi;
+import nl.vpro.npo.metadatahub.mediaavailability.api.MediaAvailabilityApi;
 
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 

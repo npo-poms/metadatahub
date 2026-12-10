@@ -90,6 +90,7 @@
             <configuration>
               <inputSpec>${project.basedir}/src/main/resources/mediaavailability.yaml</inputSpec>
               <modelPackage>nl.vpro.npo.metadatahub.mediaavailability.domain</modelPackage>
+              <apiPackage>nl.vpro.npo.metadatahub.mediaavailability.api</apiPackage>
               <output>${project.build.directory}/generated-sources/openapi-mediaavailability</output>
             </configuration>
           </execution>
