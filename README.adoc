@@ -4,7 +4,9 @@
 
 image:https://github.com/npo-poms/metadatahub/actions/workflows/maven.yml/badge.svg?[Build Status,link=https://github.com/npo-poms/metadatahub/actions/workflows/maven.yml]
 
-Client library for the NPO MetadataHub. Also, some mapping code back to the POMS domain model.
+Java bindings for the REST services around the NPO MetadataHub, generated from their OpenAPI specs. Currently only the _Media Availability Service_.
+
+NOTE: See also https://github.com/npo-poms/metadatahub-client[metadatahub-client]. That project is a client for the MetadataHub itself (the SPARQL and editorial endpoints), and maps the results back to the POMS domain model. This project has no POMS dependencies.
 
 == Modules
 
@@ -12,7 +14,12 @@ Client library for the NPO MetadataHub. Also, some mapping code back to the POMS
 
 Java bindings (Jackson) for the _Media Availability Service_.
 
-The domain classes are generated with the https://openapi-generator.tech/[openapi-generator-maven-plugin] from the OpenAPI spec in link:mediaavailability/src/main/resources/mediaavailability.yaml[`mediaavailability.yaml`]. Only models are generated (no API client), into the package `nl.vpro.npo.metadatahub.mediaavailability.domain`, e.g. `MediaAvailabilityInfo`, `MediaAvailabilityPeriod` and `MediaAvailabilityListResponse`.
+The code is generated with the https://openapi-generator.tech/[openapi-generator-maven-plugin] (library `native`, i.e. `java.net.http.HttpClient`) from the OpenAPI spec in link:mediaavailability/src/main/resources/mediaavailability.yaml[`mediaavailability.yaml`]:
+
+* the domain classes, in the package `nl.vpro.npo.metadatahub.mediaavailability.domain`, e.g. `MediaAvailabilityInfo`, `MediaAvailabilityPeriod` and `MediaAvailabilityListResponse`
+* an API client: `ApiClient` (in `nl.vpro.npo.metadatahub.mediaavailability`) and `MediaAvailabilityApi` (in `org.openapitools.client.api`)
+
+`HttpCredentials` can be set as request interceptor on the `ApiClient`, to authenticate with OAuth2 client credentials. `MediaAvailabilityModule` makes the Jackson mapping more lenient where the actual messages deviate from the spec.
 
 The spec describes these endpoints:
 
