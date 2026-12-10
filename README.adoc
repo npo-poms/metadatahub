@@ -1,6 +1,6 @@
 = metadatahub
 :toc:
-:version: 0.4
+:version: 0.5
 
 image:https://github.com/npo-poms/metadatahub/actions/workflows/maven.yml/badge.svg?[Build Status,link=https://github.com/npo-poms/metadatahub/actions/workflows/maven.yml]
 
@@ -52,17 +52,20 @@ MediaAvailabilityInfo info = MediaAvailabilityModule.createObjectMapper()
 
 == Versions
 
-[cols="1,1,3"]
+[cols="1,1,1,3"]
 |===
-| Version | Jackson | Notes
+| Version | Jackson | Date | Notes
 
-| 0.1 - 0.3
+| 0.5 
+| 3.x (`tools.jackson`)
+| dec 2026
+| Migrated to Jackson 3. The generated classes use Jackson 3 too (`useJackson3`). Annotations stay in `com.fasterxml.jackson.annotation`. `MediaAvailabilityModule` is registered via `META-INF/services/tools.jackson.databind.JacksonModule`, so `MapperBuilder#findAndAddModules()` picks it up. Stay on 0.4 if you need Jackson 2.
+
+| 0.1 - 0.4
 | 2.x (`com.fasterxml.jackson`)
+| 
 | Jackson 2 bindings. `MediaAvailabilityModule` is registered via `META-INF/services/com.fasterxml.jackson.databind.Module`.
 
-| 0.5 (next)
-| 3.x (`tools.jackson`)
-| Migrated to Jackson 3. The generated classes use Jackson 3 too (`useJackson3`). Annotations stay in `com.fasterxml.jackson.annotation`. `MediaAvailabilityModule` is registered via `META-INF/services/tools.jackson.databind.JacksonModule`, so `MapperBuilder#findAndAddModules()` picks it up. Stay on 0.4 if you need Jackson 2.
 |===
 
 == Building
